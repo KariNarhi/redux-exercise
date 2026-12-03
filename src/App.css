@@ -1,39 +1,96 @@
-.App {
-  width: 90%;
-  margin: auto;
+/* App-specific styling on top of Bootstrap and gta-vi-theme.css.
+   Colors come from the theme's CSS variables. */
+
+/* Translucent panel used for the form and each post */
+.app-card {
+  padding: 1.5rem;
+  background: rgba(59, 20, 107, 0.6);
+  border: 1px solid rgba(201, 52, 155, 0.55);
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(59, 20, 107, 0.35);
+  backdrop-filter: blur(8px);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.app-card--post {
+  margin-bottom: 1rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+.app-card--post:hover {
+  transform: translateY(-2px);
+  border-color: var(--warm-yellow);
+}
+
+.post-title {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+  color: var(--warm-yellow);
+}
+
+.post-body {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Keep the form visible while scrolling the post list (wide screens) */
+@media (min-width: 992px) {
+  .app-sticky {
+    position: sticky;
+    top: 1.5rem;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 40vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.app-title {
+  font-size: 2.5rem;
 }
 
-.App-link {
-  color: #61dafb;
+.form-label {
+  font-weight: 500;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Pagination, restyled to match the theme */
+.app-pagination .page-link {
+  min-width: 2.75rem;
+  text-align: center;
+  color: var(--warm-yellow);
+  background: rgba(59, 20, 107, 0.75);
+  border: 2px solid var(--magenta);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.app-pagination .page-item + .page-item .page-link {
+  margin-left: 0.35rem;
+}
+
+.app-pagination .page-link:hover:not(.disabled),
+.app-pagination .page-link:focus-visible {
+  color: var(--deep-violet);
+  background: var(--warm-yellow);
+  border-color: var(--warm-yellow);
+  box-shadow: 0 0 0 0.2rem rgba(255, 180, 88, 0.45);
+}
+
+.app-pagination .page-item:first-child .page-link,
+.app-pagination .page-item:last-child .page-link,
+.app-pagination .page-link {
+  border-radius: 0.5rem;
+}
+
+.app-pagination .page-item.disabled .page-link {
+  opacity: 0.4;
+  color: #fff;
+  background: rgba(59, 20, 107, 0.5);
+}
+
+/* "Page X of Y" indicator */
+.app-pagination .page-item.active .page-link {
+  min-width: 8rem;
+  color: var(--deep-violet);
+  border: 0;
+  font-weight: 600;
+  background: linear-gradient(90deg, var(--coral-pink), var(--orange), var(--warm-yellow));
 }
